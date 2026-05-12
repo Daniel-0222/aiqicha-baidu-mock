@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}爱企查{% endblock %} - 爱企查</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    {% block header %}
+    <header class="header">
+        <div class="header-inner">
+            <a href="/" class="logo">爱企查</a>
+            <form class="header-search" action="/s" method="get">
+                <div class="search-bar">
+                    <input type="text" name="q" class="search-input" placeholder="请输入企业名称、统一社会信用代码等" value="{{ query|default('') }}" autocomplete="off" id="header-search-input">
+                    <button type="submit" class="search-btn">查一下</button>
+                    <div class="search-suggestions" id="header-search-suggestions"></div>
+                </div>
+            </form>
+            <nav class="header-nav">
+                <a href="/s?t=company" class="nav-link">查企业</a>
+                <a href="/s?t=person" class="nav-link">查老板</a>
+            </nav>
+        </div>
+    </header>
+    {% endblock %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <p class="copyright">&copy; 2024 Baidu 爱企查 (模拟环境)</p>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        var searchInput = document.getElementById('header-search-input');
+        var suggestionsBox = document.getElementById('header-search-suggestions');
+        var debounceTimer = null;
+
+        if (searchInput && suggestionsBox) {
+            searchInput.addEventListener('input', function() {
+                var query = searchInput.value.trim();
+                clearTimeout(debounceTimer);
+
+                if (!query) {
+                    suggestionsBox.innerHTML = '';
+                    suggestionsBox.style.display = 'none';
+                    return;
+                }
+
+                debounceTimer = setTimeout(function() {
+                    fetch('/suggest?q=' + encodeURIComponent(query))
+                        .then(function(resp) { return resp.json(); })
+                        .then(function(data) {
+                            if (data && data.suggestions && data.suggestions.length > 0) {
+                                var html = '';
+                                data.suggestions.forEach(function(item) {
+                                    html += '<a class="suggestion-item" href="/s?q=' + encodeURIComponent(item) + '">' + item + '</a>';
+                                });
+                                suggestionsBox.innerHTML = html;
+                                suggestionsBox.style.display = 'block';
+                            } else {
+                                suggestionsBox.innerHTML = '';
+                                suggestionsBox.style.display = 'none';
+                            }
+                        })
+                        .catch(function() {
+                            suggestionsBox.innerHTML = '';
+                            suggestionsBox.style.display = 'none';
+                        });
+                }, 300);
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+                    suggestionsBox.style.display = 'none';
+                }
+            });
+        }
+    })();
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,224 @@
+[
+  {
+    "id": "p001",
+    "name": "李彦宏",
+    "companies": [
+      { "pid": "bd001", "company_name": "百度集团股份有限公司", "position": "董事长兼首席执行官" }
+    ]
+  },
+  {
+    "id": "p002",
+    "name": "马化腾",
+    "companies": [
+      { "pid": "tx002", "company_name": "腾讯控股有限公司", "position": "董事会主席兼首席执行官" }
+    ]
+  },
+  {
+    "id": "p003",
+    "name": "马云",
+    "companies": [
+      { "pid": "al003", "company_name": "阿里巴巴集团控股有限公司", "position": "创始人" }
+    ]
+  },
+  {
+    "id": "p004",
+    "name": "任正非",
+    "companies": [
+      { "pid": "hw004", "company_name": "华为技术有限公司", "position": "创始人兼总裁" }
+    ]
+  },
+  {
+    "id": "p005",
+    "name": "张一鸣",
+    "companies": [
+      { "pid": "zj005", "company_name": "字节跳动有限公司", "position": "创始人" }
+    ]
+  },
+  {
+    "id": "p006",
+    "name": "刘强东",
+    "companies": [
+      { "pid": "jd006", "company_name": "京东集团股份有限公司", "position": "董事局主席" }
+    ]
+  },
+  {
+    "id": "p007",
+    "name": "王兴",
+    "companies": [
+      { "pid": "mt007", "company_name": "美团", "position": "董事长兼首席执行官" }
+    ]
+  },
+  {
+    "id": "p008",
+    "name": "雷军",
+    "companies": [
+      { "pid": "xm008", "company_name": "小米集团", "position": "董事长兼首席执行官" }
+    ]
+  },
+  {
+    "id": "p009",
+    "name": "丁磊",
+    "companies": [
+      { "pid": "wy009", "company_name": "网易公司", "position": "董事局主席兼首席执行官" }
+    ]
+  },
+  {
+    "id": "p010",
+    "name": "黄峥",
+    "companies": [
+      { "pid": "pdd010", "company_name": "拼多多", "position": "创始人" }
+    ]
+  },
+  {
+    "id": "p011",
+    "name": "陈志远",
+    "companies": [
+      { "pid": "comp011", "company_name": "星辰云计算科技有限公司", "position": "董事长兼总经理" },
+      { "pid": "comp012", "company_name": "远景智能装备股份有限公司", "position": "董事" }
+    ]
+  },
+  {
+    "id": "p012",
+    "name": "王丽华",
+    "companies": [
+      { "pid": "comp013", "company_name": "锦程生物医药科技有限公司", "position": "首席执行官" }
+    ]
+  },
+  {
+    "id": "p013",
+    "name": "张伟明",
+    "companies": [
+      { "pid": "comp014", "company_name": "鼎盛新能源汽车有限公司", "position": "董事长" },
+      { "pid": "comp015", "company_name": "天宇锂电科技股份有限公司", "position": "董事" }
+    ]
+  },
+  {
+    "id": "p014",
+    "name": "刘芳",
+    "companies": [
+      { "pid": "comp016", "company_name": "慧通教育科技集团有限公司", "position": "总裁" }
+    ]
+  },
+  {
+    "id": "p015",
+    "name": "赵国强",
+    "companies": [
+      { "pid": "comp017", "company_name": "万达瑞信息技术有限公司", "position": "董事长兼首席技术官" },
+      { "pid": "comp018", "company_name": "中原数据服务有限公司", "position": "执行董事" }
+    ]
+  },
+  {
+    "id": "p016",
+    "name": "孙晓峰",
+    "companies": [
+      { "pid": "comp019", "company_name": "长河半导体科技有限公司", "position": "首席执行官" }
+    ]
+  },
+  {
+    "id": "p017",
+    "name": "周敏",
+    "companies": [
+      { "pid": "comp020", "company_name": "博雅文化传媒集团有限公司", "position": "董事长" },
+      { "pid": "comp021", "company_name": "云端影视制作有限公司", "position": "监事" }
+    ]
+  },
+  {
+    "id": "p018",
+    "name": "吴建华",
+    "companies": [
+      { "pid": "comp022", "company_name": "恒通物流科技股份有限公司", "position": "总经理" }
+    ]
+  },
+  {
+    "id": "p019",
+    "name": "林雪梅",
+    "companies": [
+      { "pid": "comp023", "company_name": "碧海环保科技有限公司", "position": "董事长兼总经理" },
+      { "pid": "comp024", "company_name": "绿源水处理工程有限公司", "position": "董事" }
+    ]
+  },
+  {
+    "id": "p020",
+    "name": "黄志刚",
+    "companies": [
+      { "pid": "comp025", "company_name": "天成建设工程集团有限公司", "position": "董事长" }
+    ]
+  },
+  {
+    "id": "p021",
+    "name": "杨秀英",
+    "companies": [
+      { "pid": "comp026", "company_name": "华翔食品科技有限公司", "position": "首席执行官" },
+      { "pid": "comp027", "company_name": "绿野农业发展有限公司", "position": "执行董事" }
+    ]
+  },
+  {
+    "id": "p022",
+    "name": "李明辉",
+    "companies": [
+      { "pid": "comp028", "company_name": "飞越航空技术有限公司", "position": "总裁" }
+    ]
+  },
+  {
+    "id": "p023",
+    "name": "郑海涛",
+    "companies": [
+      { "pid": "comp029", "company_name": "九州金融信息服务有限公司", "position": "董事长" },
+      { "pid": "comp030", "company_name": "汇丰瑞资产管理有限公司", "position": "董事" }
+    ]
+  },
+  {
+    "id": "p024",
+    "name": "何雅琴",
+    "companies": [
+      { "pid": "comp031", "company_name": "康瑞医疗器械股份有限公司", "position": "董事长兼总经理" }
+    ]
+  },
+  {
+    "id": "p025",
+    "name": "徐鹏飞",
+    "companies": [
+      { "pid": "comp032", "company_name": "启航机器人科技有限公司", "position": "首席执行官" },
+      { "pid": "comp033", "company_name": "智源人工智能研究有限公司", "position": "首席科学家" }
+    ]
+  },
+  {
+    "id": "p026",
+    "name": "曹文杰",
+    "companies": [
+      { "pid": "comp034", "company_name": "盛世地产开发集团有限公司", "position": "董事长" },
+      { "pid": "comp035", "company_name": "永泰物业管理有限公司", "position": "执行董事" }
+    ]
+  },
+  {
+    "id": "p027",
+    "name": "谢婷婷",
+    "companies": [
+      { "pid": "comp036", "company_name": "妙趣电子商务有限公司", "position": "总裁" },
+      { "pid": "comp037", "company_name": "优品供应链管理有限公司", "position": "董事" }
+    ]
+  },
+  {
+    "id": "p028",
+    "name": "罗建国",
+    "companies": [
+      { "pid": "comp038", "company_name": "龙腾钢铁集团有限公司", "position": "董事长兼总经理" }
+    ]
+  },
+  {
+    "id": "p029",
+    "name": "韩晓燕",
+    "companies": [
+      { "pid": "comp039", "company_name": "紫光化工科技股份有限公司", "position": "首席执行官" },
+      { "pid": "comp040", "company_name": "华晨新材料有限公司", "position": "董事" }
+    ]
+  },
+  {
+    "id": "p030",
+    "name": "邓超群",
+    "companies": [
+      { "pid": "comp041", "company_name": "银河游戏科技有限公司", "position": "董事长" },
+      { "pid": "comp042", "company_name": "星耀互动娱乐有限公司", "position": "执行董事" }
+    ]
+  }
+]

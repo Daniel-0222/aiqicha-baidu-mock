@@ -1,0 +1,367 @@
+{% extends "base.html" %}
+
+{% block title %}{{ company.name }} - 企业详情{% endblock %}
+
+{% block content %}
+<div class="company-page">
+    <div class="breadcrumb">
+        <a href="/" class="breadcrumb-link">首页</a>
+        <span class="breadcrumb-separator">&gt;</span>
+        <span class="breadcrumb-item">企业详情</span>
+        <span class="breadcrumb-separator">&gt;</span>
+        <span class="breadcrumb-item breadcrumb-current">{{ company.name }}</span>
+    </div>
+
+    <div class="company-header">
+        <div class="company-header-main">
+            <h1 class="company-title">{{ company.name }}</h1>
+            {% if company.status == '存续' or company.status == '在业' %}
+            <span class="status-badge status-active">{{ company.status }}</span>
+            {% elif company.status == '注销' %}
+            <span class="status-badge status-cancelled">{{ company.status }}</span>
+            {% elif company.status == '吊销' %}
+            <span class="status-badge status-revoked">{{ company.status }}</span>
+            {% else %}
+            <span class="status-badge">{{ company.status }}</span>
+            {% endif %}
+        </div>
+        <div class="company-header-info">
+            <div class="header-info-item">
+                <span class="header-info-label">法定代表人</span>
+                <span class="header-info-value">{{ company.legal_person }}</span>
+            </div>
+            <div class="header-info-item">
+                <span class="header-info-label">注册资本</span>
+                <span class="header-info-value">{{ company.registered_capital }}</span>
+            </div>
+            <div class="header-info-item">
+                <span class="header-info-label">成立日期</span>
+                <span class="header-info-value">{{ company.established_date }}</span>
+            </div>
+            <div class="header-info-item">
+                <span class="header-info-label">统一社会信用代码</span>
+                <span class="header-info-value">{{ company.credit_code }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-nav">
+        <a href="/company/{{ company.pid }}?tab=basic" class="tab-item {% if tab == 'basic' %}tab-active{% endif %}">工商信息</a>
+        <a href="/company/{{ company.pid }}?tab=shareholders" class="tab-item {% if tab == 'shareholders' %}tab-active{% endif %}">股东信息</a>
+        <a href="/company/{{ company.pid }}?tab=personnel" class="tab-item {% if tab == 'personnel' %}tab-active{% endif %}">主要人员</a>
+        <a href="/company/{{ company.pid }}?tab=investments" class="tab-item {% if tab == 'investments' %}tab-active{% endif %}">对外投资</a>
+        <a href="/company/{{ company.pid }}?tab=changes" class="tab-item {% if tab == 'changes' %}tab-active{% endif %}">变更记录</a>
+        <a href="/company/{{ company.pid }}?tab=ip" class="tab-item {% if tab == 'ip' %}tab-active{% endif %}">知识产权</a>
+        <a href="/company/{{ company.pid }}?tab=business_risk" class="tab-item {% if tab == 'business_risk' %}tab-active{% endif %}">经营风险</a>
+        <a href="/company/{{ company.pid }}?tab=legal_risk" class="tab-item {% if tab == 'legal_risk' %}tab-active{% endif %}">司法风险</a>
+    </div>
+
+    <div class="tab-content">
+        {% if tab == 'basic' %}
+        <div class="tab-pane" id="tab-basic">
+            <h3 class="section-title">工商注册信息</h3>
+            <table class="info-table">
+                <tbody>
+                    <tr>
+                        <td class="info-table-label">企业名称</td>
+                        <td class="info-table-value">{{ company.name }}</td>
+                    </tr>
+                    <tr>
+                        <td class="info-table-label">统一社会信用代码</td>
+                        <td class="info-table-value">{{ company.credit_code }}</td>
+                    </tr>
+                    <tr>
+                        <td class="info-table-label">法定代表人</td>
+                        <td class="info-table-value">
+                            <a href="/s?q={{ company.legal_person }}&t=person">{{ company.legal_person }}</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="info-table-label">注册资本</td>
+                        <td class="info-table-value">{{ company.registered_capital }}</td>
+                    </tr>
+                    <tr>
+                        <td class="info-table-label">成立日期</td>
+                        <td class="info-table-value">{{ company.established_date }}</td>
+                    </tr>
+                    <tr>
+                        <td class="info-table-label">企业状态</td>
+                        <td class="info-table-value">
+                            {% if company.status == '存续' or company.status == '在业' %}
+                            <span class="status-badge status-active">{{ company.status }}</span>
+                            {% elif company.status == '注销' %}
+                            <span class="status-badge status-cancelled">{{ company.status }}</span>
+                            {% elif company.status == '吊销' %}
+                            <span class="status-badge status-revoked">{{ company.status }}</span>
+                            {% else %}
+                            <span class="status-badge">{{ company.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="info-table-label">企业类型</td>
+                        <td class="info-table-value">{{ company.company_type }}</td>
+                    </tr>
+                    <tr>
+                        <td class="info-table-label">所属行业</td>
+                        <td class="info-table-value">{{ company.industry }}</td>
+                    </tr>
+                    <tr>
+                        <td class="info-table-label">所属地区</td>
+                        <td class="info-table-value">{{ company.region }}</td>
+                    </tr>
+                    <tr>
+                        <td class="info-table-label">注册地址</td>
+                        <td class="info-table-value">{{ company.address }}</td>
+                    </tr>
+                    <tr>
+                        <td class="info-table-label">经营范围</td>
+                        <td class="info-table-value">{{ company.business_scope }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        {% elif tab == 'shareholders' %}
+        <div class="tab-pane" id="tab-shareholders">
+            <h3 class="section-title">股东信息</h3>
+            {% if company.shareholders %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>股东名称</th>
+                        <th>出资额</th>
+                        <th>持股比例</th>
+                        <th>股东类型</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for shareholder in company.shareholders %}
+                    <tr>
+                        <td>{{ shareholder.name }}</td>
+                        <td>{{ shareholder.investment_amount }}</td>
+                        <td>{{ shareholder.holding_ratio }}</td>
+                        <td>{{ shareholder.shareholder_type }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <p class="empty-state-text">暂无股东信息</p>
+            </div>
+            {% endif %}
+        </div>
+
+        {% elif tab == 'personnel' %}
+        <div class="tab-pane" id="tab-personnel">
+            <h3 class="section-title">主要人员</h3>
+            {% if company.key_personnel %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>姓名</th>
+                        <th>职务</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for person in company.key_personnel %}
+                    <tr>
+                        <td>{{ person.name }}</td>
+                        <td>{{ person.position }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <p class="empty-state-text">暂无主要人员信息</p>
+            </div>
+            {% endif %}
+        </div>
+
+        {% elif tab == 'investments' %}
+        <div class="tab-pane" id="tab-investments">
+            <h3 class="section-title">对外投资</h3>
+            {% if company.investments %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>企业名称</th>
+                        <th>投资金额</th>
+                        <th>持股比例</th>
+                        <th>企业状态</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inv in company.investments %}
+                    <tr>
+                        <td>
+                            {% if inv.pid %}
+                            <a href="/company/{{ inv.pid }}">{{ inv.name }}</a>
+                            {% else %}
+                            {{ inv.name }}
+                            {% endif %}
+                        </td>
+                        <td>{{ inv.investment_amount }}</td>
+                        <td>{{ inv.holding_ratio }}</td>
+                        <td>
+                            {% if inv.status == '存续' or inv.status == '在业' %}
+                            <span class="status-badge status-active">{{ inv.status }}</span>
+                            {% elif inv.status == '注销' %}
+                            <span class="status-badge status-cancelled">{{ inv.status }}</span>
+                            {% elif inv.status == '吊销' %}
+                            <span class="status-badge status-revoked">{{ inv.status }}</span>
+                            {% else %}
+                            <span class="status-badge">{{ inv.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <p class="empty-state-text">暂无对外投资信息</p>
+            </div>
+            {% endif %}
+        </div>
+
+        {% elif tab == 'changes' %}
+        <div class="tab-pane" id="tab-changes">
+            <h3 class="section-title">变更记录</h3>
+            {% if company.change_records %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>变更日期</th>
+                        <th>变更事项</th>
+                        <th>变更前</th>
+                        <th>变更后</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in company.change_records %}
+                    <tr>
+                        <td>{{ record.change_date }}</td>
+                        <td>{{ record.change_item }}</td>
+                        <td>{{ record.before }}</td>
+                        <td>{{ record.after }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <p class="empty-state-text">暂无变更记录</p>
+            </div>
+            {% endif %}
+        </div>
+
+        {% elif tab == 'ip' %}
+        <div class="tab-pane" id="tab-ip">
+            {% if company.patents or company.trademarks %}
+                {% if company.patents %}
+                <h3 class="section-title">专利信息</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>专利名称</th>
+                            <th>专利类型</th>
+                            <th>申请日期</th>
+                            <th>状态</th>
+                            <th>专利号</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for patent in company.patents %}
+                        <tr>
+                            <td>{{ patent.name }}</td>
+                            <td>{{ patent.type }}</td>
+                            <td>{{ patent.application_date }}</td>
+                            <td>{{ patent.status }}</td>
+                            <td>{{ patent.patent_number }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% endif %}
+
+                {% if company.trademarks %}
+                <h3 class="section-title">商标信息</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>商标名称</th>
+                            <th>商标分类</th>
+                            <th>注册日期</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for tm in company.trademarks %}
+                        <tr>
+                            <td>{{ tm.name }}</td>
+                            <td>{{ tm.category }}</td>
+                            <td>{{ tm.registration_date }}</td>
+                            <td>{{ tm.status }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% endif %}
+            {% else %}
+            <div class="empty-state">
+                <p class="empty-state-text">暂无知识产权信息</p>
+            </div>
+            {% endif %}
+        </div>
+
+        {% elif tab == 'business_risk' %}
+        <div class="tab-pane" id="tab-business-risk">
+            <h3 class="section-title">经营风险</h3>
+            {% if company.business_risks %}
+            <div class="risk-list">
+                {% for risk in company.business_risks %}
+                <div class="risk-card">
+                    <div class="risk-card-header">
+                        <span class="risk-type">{{ risk.type }}</span>
+                        <span class="risk-date">{{ risk.date }}</span>
+                    </div>
+                    <div class="risk-card-content">{{ risk.content }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p class="empty-state-text">暂无经营风险信息</p>
+            </div>
+            {% endif %}
+        </div>
+
+        {% elif tab == 'legal_risk' %}
+        <div class="tab-pane" id="tab-legal-risk">
+            <h3 class="section-title">司法风险</h3>
+            {% if company.legal_risks %}
+            <div class="risk-list">
+                {% for risk in company.legal_risks %}
+                <div class="risk-card">
+                    <div class="risk-card-header">
+                        <span class="risk-type">{{ risk.type }}</span>
+                        <span class="risk-date">{{ risk.date }}</span>
+                    </div>
+                    <div class="risk-card-content">{{ risk.content }}</div>
+                    <div class="risk-card-court">审理法院：{{ risk.court }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p class="empty-state-text">暂无司法风险信息</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

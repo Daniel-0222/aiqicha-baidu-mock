@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}{{ query }} - 搜索结果{% endblock %}
+
+{% block content %}
+<div class="search-page">
+    <div class="search-layout">
+        <aside class="filter-sidebar">
+            <div class="filter-group">
+                <h4 class="filter-group-title">地区</h4>
+                <ul class="filter-list">
+                    <li class="filter-item {% if not current_region %}filter-active{% endif %}">
+                        <a href="{{ url_for('search', q=query, t=search_type, industry=current_industry, capital=current_capital, status=current_status) }}">不限</a>
+                    </li>
+                    {% for region in regions %}
+                    <li class="filter-item {% if current_region == region %}filter-active{% endif %}">
+                        <a href="{{ url_for('search', q=query, t=search_type, region=region, industry=current_industry, capital=current_capital, status=current_status) }}">{{ region }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="filter-group">
+                <h4 class="filter-group-title">行业</h4>
+                <ul class="filter-list">
+                    <li class="filter-item {% if not current_industry %}filter-active{% endif %}">
+                        <a href="{{ url_for('search', q=query, t=search_type, region=current_region, capital=current_capital, status=current_status) }}">不限</a>
+                    </li>
+                    {% for industry in industries %}
+                    <li class="filter-item {% if current_industry == industry %}filter-active{% endif %}">
+                        <a href="{{ url_for('search', q=query, t=search_type, region=current_region, industry=industry, capital=current_capital, status=current_status) }}">{{ industry }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="filter-group">
+                <h4 class="filter-group-title">注册资本</h4>
+                <ul class="filter-list">
+                    <li class="filter-item {% if not current_capital %}filter-active{% endif %}">
+                        <a href="{{ url_for('search', q=query, t=search_type, region=current_region, industry=current_industry, status=current_status) }}">不限</a>
+                    </li>
+                    {% for range in capital_ranges %}
+                    <li class="filter-item {% if current_capital == range.value %}filter-active{% endif %}">
+                        <a href="{{ url_for('search', q=query, t=search_type, region=current_region, industry=current_industry, capital=range.value, status=current_status) }}">{{ range.label }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="filter-group">
+                <h4 class="filter-group-title">企业状态</h4>
+                <ul class="filter-list">
+                    <li class="filter-item {% if not current_status %}filter-active{% endif %}">
+                        <a href="{{ url_for('search', q=query, t=search_type, region=current_region, industry=current_industry, capital=current_capital) }}">不限</a>
+                    </li>
+                    {% for status in status_options %}
+                    <li class="filter-item {% if current_status == status %}filter-active{% endif %}">
+                        <a href="{{ url_for('search', q=query, t=search_type, region=current_region, industry=current_industry, capital=current_capital, status=status) }}">{{ status }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </aside>
+
+        <div class="search-results">
+            <div class="results-header">
+                <span class="results-count">共找到 <strong>{{ total }}</strong> 家相关企业</span>
+            </div>
+
+            {% if results %}
+                {% if search_type == 'person' %}
+                    {% for result in results %}
+                    <div class="result-card person-card">
+                        <div class="person-name">{{ result.name }}</div>
+                        <div class="person-companies">
+                            <span class="person-companies-label">关联企业：</span>
+                            <ul class="person-company-list">
+                                {% for company in result.companies %}
+                                <li>
+                                    <a href="/company/{{ company.pid }}" class="company-link">{{ company.name }}</a>
+                                    <span class="person-role">（{{ company.role }}）</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    {% for result in results %}
+                    <div class="result-card company-card">
+                        <div class="result-card-header">
+                            <a href="/company/{{ result.pid }}" class="company-name">{{ result.name }}</a>
+                            {% if result.status == '存续' or result.status == '在业' %}
+                            <span class="status-badge status-active">{{ result.status }}</span>
+                            {% elif result.status == '注销' %}
+                            <span class="status-badge status-cancelled">{{ result.status }}</span>
+                            {% elif result.status == '吊销' %}
+                            <span class="status-badge status-revoked">{{ result.status }}</span>
+                            {% else %}
+                            <span class="status-badge">{{ result.status }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="result-card-info">
+                            <span class="info-item">法定代表人：<a href="/s?q={{ result.legal_person }}&t=person">{{ result.legal_person }}</a></span>
+                            <span class="info-separator">|</span>
+                            <span class="info-item">注册资本：{{ result.registered_capital }}</span>
+                            <span class="info-separator">|</span>
+                            <span class="info-item">成立日期：{{ result.established_date }}</span>
+                        </div>
+                        <div class="result-card-address">
+                            <span class="address-label">地址：</span>{{ result.address }}
+                        </div>
+                        <div class="result-card-scope">
+                            <span class="scope-label">经营范围：</span>{{ result.business_scope[:100] }}{% if result.business_scope|length > 100 %}...{% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="pagination">
+                    {% if page > 1 %}
+                    <a href="{{ url_for('search', q=query, t=search_type, region=current_region, industry=current_industry, capital=current_capital, status=current_status, page=page-1) }}" class="pagination-btn pagination-prev">上一页</a>
+                    {% endif %}
+
+                    {% for p in range(1, total_pages + 1) %}
+                        {% if p == page %}
+                        <span class="pagination-btn pagination-current">{{ p }}</span>
+                        {% else %}
+                        <a href="{{ url_for('search', q=query, t=search_type, region=current_region, industry=current_industry, capital=current_capital, status=current_status, page=p) }}" class="pagination-btn">{{ p }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page < total_pages %}
+                    <a href="{{ url_for('search', q=query, t=search_type, region=current_region, industry=current_industry, capital=current_capital, status=current_status, page=page+1) }}" class="pagination-btn pagination-next">下一页</a>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">🔍</div>
+                    <p class="empty-state-text">未找到相关企业，请尝试其他关键词</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

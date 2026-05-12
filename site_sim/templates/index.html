@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}首页{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    <div class="home-hero">
+        <div class="home-logo">
+            <h1 class="home-title">爱企查</h1>
+        </div>
+        <p class="home-subtitle">查企业 就上爱企查</p>
+
+        <div class="home-search-section">
+            <div class="search-tabs">
+                <button class="search-tab active" data-type="company" data-placeholder="请输入企业名称、统一社会信用代码等">查企业</button>
+                <button class="search-tab" data-type="person" data-placeholder="请输入老板姓名">查老板</button>
+                <button class="search-tab" data-type="relation" data-placeholder="请输入两家企业名称查询关系">查关系</button>
+            </div>
+
+            <form class="home-search-form" action="/s" method="get" id="home-search-form">
+                <input type="hidden" name="t" value="company" id="search-type-input">
+                <div class="search-bar search-bar-large">
+                    <input type="text" name="q" class="search-input search-input-large" placeholder="请输入企业名称、统一社会信用代码等" autocomplete="off" id="home-search-input">
+                    <button type="submit" class="search-btn search-btn-large">查一下</button>
+                    <div class="search-suggestions" id="home-search-suggestions"></div>
+                </div>
+            </form>
+        </div>
+
+        <div class="hot-searches">
+            <span class="hot-searches-label">热门搜索：</span>
+            {% for item in hot_searches %}
+            <a href="/s?q={{ item }}" class="hot-search-item">{{ item }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+    var tabs = document.querySelectorAll('.search-tab');
+    var searchInput = document.getElementById('home-search-input');
+    var typeInput = document.getElementById('search-type-input');
+    var suggestionsBox = document.getElementById('home-search-suggestions');
+    var debounceTimer = null;
+
+    tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            tabs.forEach(function(t) { t.classList.remove('active'); });
+            tab.classList.add('active');
+            var type = tab.getAttribute('data-type');
+            var placeholder = tab.getAttribute('data-placeholder');
+            searchInput.setAttribute('placeholder', placeholder);
+            typeInput.value = type;
+            searchInput.focus();
+        });
+    });
+
+    if (searchInput && suggestionsBox) {
+        searchInput.addEventListener('input', function() {
+            var query = searchInput.value.trim();
+            clearTimeout(debounceTimer);
+
+            if (!query) {
+                suggestionsBox.innerHTML = '';
+                suggestionsBox.style.display = 'none';
+                return;
+            }
+
+            debounceTimer = setTimeout(function() {
+                fetch('/suggest?q=' + encodeURIComponent(query))
+                    .then(function(resp) { return resp.json(); })
+                    .then(function(data) {
+                        if (data && data.suggestions && data.suggestions.length > 0) {
+                            var html = '';
+                            data.suggestions.forEach(function(item) {
+                                html += '<a class="suggestion-item" href="/s?q=' + encodeURIComponent(item) + '">' + item + '</a>';
+                            });
+                            suggestionsBox.innerHTML = html;
+                            suggestionsBox.style.display = 'block';
+                        } else {
+                            suggestionsBox.innerHTML = '';
+                            suggestionsBox.style.display = 'none';
+                        }
+                    })
+                    .catch(function() {
+                        suggestionsBox.innerHTML = '';
+                        suggestionsBox.style.display = 'none';
+                    });
+            }, 300);
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+                suggestionsBox.style.display = 'none';
+            }
+        });
+    }
+})();
+</script>
+{% endblock %}
